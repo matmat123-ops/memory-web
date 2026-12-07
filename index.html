@@ -1,0 +1,648 @@
+<!DOCTYPE html><html lang="vi" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory — Tiệm Lưu Giữ Ký Ức &amp; Cảm Xúc</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian': '#07070D',
+        'neon-purple': '#8B5CF6',
+        'mystic-cyan': '#06B6D4',
+        'soft-gold': '#F59E0B',
+        'background': '#07070D',
+        'on-background': '#F3EFF9',
+        'surface': '#0E0E16',
+        'surface-container-lowest': '#07070D',
+        'surface-container-low': '#13131E',
+        'surface-container': '#1A1A28',
+        'surface-container-high': '#232334',
+        'surface-container-highest': '#2E2E42',
+        'on-surface': '#F3EFF9',
+        'on-surface-variant': '#C8C5CF',
+        'primary': '#8B5CF6',
+        'on-primary': '#0F0F0F',
+        'primary-container': '#3C0091',
+        'on-primary-container': '#E9DDFF',
+        'secondary': '#06B6D4',
+        'on-secondary': '#042026',
+        'secondary-container': '#004E5C',
+        'on-secondary-container': '#ACEDFF',
+        'tertiary': '#F59E0B',
+        'on-tertiary': '#2A1700',
+        'tertiary-container': '#653E00',
+        'on-tertiary-container': '#FFDDB8',
+        'outline': '#958EA0',
+        'outline-variant': '#2E2E42',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'success': '#34D399',
+        'on-success': '#022C22',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'card-hover': '300ms',
+        'surface-enter': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-on-background font-body antialiased selection:bg-primary/30 selection:text-on-surface">
+  <div class="relative min-h-[1024px] overflow-x-clip bg-obsidian" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Ambient Mystical Light Blobs -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+      <div class="absolute -top-40 -left-32 w-[540px] h-[540px] rounded-full bg-neon-purple/20 blur-3xl"></div>
+      <div class="absolute top-1/3 -right-40 w-[500px] h-[500px] rounded-full bg-mystic-cyan/15 blur-3xl"></div>
+      <div class="absolute bottom-0 left-1/3 w-[480px] h-[480px] rounded-full bg-soft-gold/10 blur-3xl"></div>
+    </div>
+
+    <!-- Sticky Glassmorphic Navigation -->
+    <header class="sticky top-0 z-40 w-full bg-obsidian/80 backdrop-blur-xl border-b border-on-surface/10">
+      <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-6">
+        <a href="#" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg">
+          <span class="w-9 h-9 rounded-full bg-surface-container/80 border border-on-surface/15 flex items-center justify-center text-secondary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flare</span>
+          </span>
+          <span class="flex flex-col">
+            <span class="font-display text-title-lg text-on-surface tracking-wider" data-design-text-token="title-lg">Memory</span>
+            <span class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">TIỆM KÝ ỨC</span>
+          </span>
+        </a>
+
+        <nav aria-label="Điều hướng chính" class="hidden md:flex items-center gap-8">
+          <a href="#bo-suu-tap" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Bộ sưu tập</a>
+          <a href="#tan-so" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Tần số cảm xúc</a>
+          <a href="#quy-trinh" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Chưng cất</a>
+          <a href="#ky-gui" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Ký gửi ký ức</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <!-- COMPONENT: button-icon (Cart Trigger) -->
+          <button id="cart-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Mở giỏ ký ức" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container/60 backdrop-blur-xl border border-on-surface/10 text-on-surface hover:border-primary/60 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <!-- COMPONENT: badge-numeric -->
+            <span id="cart-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-[20px] px-1 rounded-full bg-primary text-on-primary tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">1</span>
+            </span>
+          </button>
+
+          <!-- COMPONENT: button-secondary -->
+          <a href="#ky-gui" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-surface-container/60 backdrop-blur-xl border border-on-surface/10 text-on-surface hover:border-on-surface/25 hover:bg-surface-container-high/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Ký gửi ngay</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative z-10">
+
+      <!-- Hero Section -->
+      <section class="max-w-7xl mx-auto px-6 pt-16 pb-20 lg:pt-24 lg:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-12">
+
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <div class="inline-flex items-center gap-2.5 self-start px-3.5 py-1.5 rounded-full bg-surface-container/60 backdrop-blur-xl border border-on-surface/10">
+              <!-- COMPONENT: badge-dot -->
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Phiên bản lưu trữ mới" class="inline-block w-2 h-2 rounded-full bg-secondary"></span>
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">BỘ SƯU TẬP MÙA ĐÔNG · LÔ AE-2026</span>
+            </div>
+
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+              Chưng Cất Những Khoảnh Khắc Vĩnh Cửu
+            </h1>
+
+            <!-- COMPONENT: typography-body -->
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              Tại Memory, chúng tôi chiết xuất, niêm phong và trao đổi những lát cắt ký ức thuần khiết nhất của nhân loại — từ cơn mưa đầu mùa năm 19 tuổi đến ánh hoàng hôn tĩnh lặng giữa đại dương.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <!-- COMPONENT: button-primary -->
+              <a href="#bo-suu-tap" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary text-on-primary hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Khám phá bộ sưu tập</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#ky-gui" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-surface-container/60 backdrop-blur-xl border border-on-surface/10 text-on-surface hover:border-on-surface/25 hover:bg-surface-container-high/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Ký gửi ký ức của bạn</span>
+              </a>
+            </div>
+
+            <!-- Archival Stats -->
+            <div class="grid grid-cols-3 gap-6 pt-8 mt-4 border-t border-on-surface/10">
+              <div class="flex flex-col gap-1">
+                <span class="font-display text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">4.280+</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Lọ ký ức đã niêm phong</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-display text-headline-md text-secondary tabular-nums" data-design-text-token="headline-md">99.4%</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Độ thuần khiết cảm xúc</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-display text-headline-md text-tertiary tabular-nums" data-design-text-token="headline-md">12 năm</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Bảo chứng lưu giữ pha lê</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Visual Showcase -->
+          <div class="lg:col-span-5">
+            <div class="relative p-4 rounded-xl bg-surface-container/50 backdrop-blur-xl border border-on-surface/10">
+              <div class="relative rounded-lg overflow-hidden bg-surface-container-lowest border border-on-surface/10">
+                <img src="./camxuc.png/unnamed.jpg" alt="Lọ pha lê Memory chứa tinh chất ký ức phát sáng màu tím và xanh ngọc" class="w-full aspect-[4/3] object-cover">
+                <div class="absolute inset-x-4 bottom-4 p-4 rounded-lg bg-obsidian/80 backdrop-blur-xl border border-on-surface/10 flex items-center justify-between gap-4">
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">AE-001 · ĐỘC BẢN</span>
+                    <span class="font-display text-title-md text-on-surface" data-design-text-token="title-md">Ánh Hoàng Hôn Đêm Hạ</span>
+                  </div>
+                  <span class="font-body text-title-md text-tertiary tabular-nums" data-design-text-token="title-md">3.450.000₫</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Curated Memory Vials Collection -->
+      <section id="bo-suu-tap" class="max-w-7xl mx-auto px-6 py-16 lg:py-20">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div class="flex flex-col gap-2">
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">KHO LƯU TRỮ TUYỂN CHỌN</span>
+            <h2 class="font-display text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Những Lọ Ký Ức Nổi Bật
+            </h2>
+          </div>
+
+          <!-- Frequency Filter Pills -->
+          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Lọc theo tần số cảm xúc">
+            <button type="button" data-filter="all" class="filter-pill px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">Tất cả</span>
+            </button>
+            <button type="button" data-filter="hoai-niem" class="filter-pill px-4 py-2 rounded-full bg-surface-container/60 backdrop-blur-xl border border-on-surface/10 text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">Hoài niệm</span>
+            </button>
+            <button type="button" data-filter="binh-yen" class="filter-pill px-4 py-2 rounded-full bg-surface-container/60 backdrop-blur-xl border border-on-surface/10 text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">Bình yên</span>
+            </button>
+            <button type="button" data-filter="ruc-ro" class="filter-pill px-4 py-2 rounded-full bg-surface-container/60 backdrop-blur-xl border border-on-surface/10 text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">Rực rỡ</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 items-stretch gap-6">
+
+          <!-- Product 1 -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="hoai-niem" class="vial-card h-full flex flex-col justify-between gap-4 p-5 rounded-xl bg-surface-container/55 backdrop-blur-xl border border-on-surface/10 hover:border-on-surface/25 transition-colors duration-card-hover ease-card-hover">
+            <div class="flex flex-col gap-4">
+              <div class="relative w-full rounded-lg overflow-hidden bg-surface-container-lowest border border-on-surface/10">
+                <img src="./camxuc.png/unnamed (1).jpg" alt="Lọ ký ức Cơn Mưa Đầu Mùa phát sáng xanh lam" class="w-full aspect-[4/3] object-cover">
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-on-surface/10 font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">AE-014</span>
+              </div>
+              <header class="flex flex-col gap-1">
+                <h3 class="font-display text-title-lg text-on-surface" data-design-text-token="title-lg">Cơn Mưa Đầu Mùa</h3>
+                <p class="font-body text-body-sm text-on-secondary-container" data-design-text-token="body-sm">Hoài niệm · Mùi đất ẩm &amp; đèn phố</p>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Cảm giác bình yên lạ kỳ khi đứng dưới mái hiên năm 19 tuổi, nghe tiếng mưa rơi trên phố cũ.
+              </p>
+            </div>
+            <footer class="flex items-center justify-between gap-3 pt-3 border-t border-on-surface/10">
+              <span class="font-body text-title-md text-tertiary tabular-nums" data-design-text-token="title-md">2.450.000₫</span>
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" data-add-item="Cơn Mưa Đầu Mùa" data-add-price="2450000" class="add-to-cart-btn inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-high/80 border border-on-surface/10 text-on-surface hover:border-secondary/60 hover:text-secondary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Chọn lọ</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Product 2 -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="ruc-ro" class="vial-card h-full flex flex-col justify-between gap-4 p-5 rounded-xl bg-surface-container/55 backdrop-blur-xl border border-on-surface/10 hover:border-on-surface/25 transition-colors duration-card-hover ease-card-hover">
+            <div class="flex flex-col gap-4">
+              <div class="relative w-full rounded-lg overflow-hidden bg-surface-container-lowest border border-on-surface/10">
+                <img src="./camxuc.png/unnamed (2).jpg" alt="Lọ ký ức Hoàng Hôn Phố Cổ ánh vàng hổ phách" class="w-full aspect-[4/3] object-cover">
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-on-surface/10 font-mono text-mono-sm text-tertiary" data-design-text-token="mono-sm">AE-027</span>
+              </div>
+              <header class="flex flex-col gap-1">
+                <h3 class="font-display text-title-lg text-on-surface" data-design-text-token="title-lg">Hoàng Hôn Phố Cổ</h3>
+                <p class="font-body text-body-sm text-on-tertiary-container" data-design-text-token="body-sm">Rực rỡ · Hổ phách &amp; nắng chiều</p>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Khoảnh khắc tim đập rộn ràng khi ánh nắng cuối ngày nhuộm vàng mái ngói rêu phong.
+              </p>
+            </div>
+            <footer class="flex items-center justify-between gap-3 pt-3 border-t border-on-surface/10">
+              <span class="font-body text-title-md text-tertiary tabular-nums" data-design-text-token="title-md">3.100.000₫</span>
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" data-add-item="Hoàng Hôn Phố Cổ" data-add-price="3100000" class="add-to-cart-btn inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-high/80 border border-on-surface/10 text-on-surface hover:border-secondary/60 hover:text-secondary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Chọn lọ</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Product 3 -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="hoai-niem" class="vial-card h-full flex flex-col justify-between gap-4 p-5 rounded-xl bg-surface-container/55 backdrop-blur-xl border border-on-surface/10 hover:border-on-surface/25 transition-colors duration-card-hover ease-card-hover">
+            <div class="flex flex-col gap-4">
+              <div class="relative w-full rounded-lg overflow-hidden bg-surface-container-lowest border border-on-surface/10">
+                <img src="./camxuc.png/unnamed (3).jpg" alt="Lọ ký ức Giấc Mơ Trong Suốt ánh tím huyền bí" class="w-full aspect-[4/3] object-cover">
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-on-surface/10 font-mono text-mono-sm text-on-primary-container" data-design-text-token="mono-sm">AE-039</span>
+              </div>
+              <header class="flex flex-col gap-1">
+                <h3 class="font-display text-title-lg text-on-surface" data-design-text-token="title-lg">Giấc Mơ Trong Suốt</h3>
+                <p class="font-body text-body-sm text-on-primary-container" data-design-text-token="body-sm">Hoài niệm · Oải hương &amp; sương đêm</p>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Trạng thái lơ lửng giữa thực và mộng, nơi mọi âu lo tan biến vào bầu trời sao tím thẫm.
+              </p>
+            </div>
+            <footer class="flex items-center justify-between gap-3 pt-3 border-t border-on-surface/10">
+              <span class="font-body text-title-md text-tertiary tabular-nums" data-design-text-token="title-md">2.790.000₫</span>
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" data-add-item="Giấc Mơ Trong Suốt" data-add-price="2790000" class="add-to-cart-btn inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-high/80 border border-on-surface/10 text-on-surface hover:border-secondary/60 hover:text-secondary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Chọn lọ</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Product 4 -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="binh-yen" class="vial-card h-full flex flex-col justify-between gap-4 p-5 rounded-xl bg-surface-container/55 backdrop-blur-xl border border-on-surface/10 hover:border-on-surface/25 transition-colors duration-card-hover ease-card-hover">
+            <div class="flex flex-col gap-4">
+              <div class="relative w-full rounded-lg overflow-hidden bg-surface-container-lowest border border-on-surface/10">
+                <img src="./camxuc.png/unnamed (4).jpg" alt="Lọ ký ức Biển Đêm Phát Quang ánh ngọc lam" class="w-full aspect-[4/3] object-cover">
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-on-surface/10 font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">AE-052</span>
+              </div>
+              <header class="flex flex-col gap-1">
+                <h3 class="font-display text-title-lg text-on-surface" data-design-text-token="title-lg">Biển Đêm Phát Quang</h3>
+                <p class="font-body text-body-sm text-on-secondary-container" data-design-text-token="body-sm">Bình yên · Muối biển &amp; tảo sáng</p>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Tiếng sóng vỗ êm đềm lúc nửa đêm, mang theo sự tĩnh lặng tuyệt đối của đại dương sâu thẳm.
+              </p>
+            </div>
+            <footer class="flex items-center justify-between gap-3 pt-3 border-t border-on-surface/10">
+              <span class="font-body text-title-md text-tertiary tabular-nums" data-design-text-token="title-md">2.650.000₫</span>
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" data-add-item="Biển Đêm Phát Quang" data-add-price="2650000" class="add-to-cart-btn inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-high/80 border border-on-surface/10 text-on-surface hover:border-secondary/60 hover:text-secondary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Chọn lọ</span>
+              </button>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Emotion Frequencies Section -->
+      <section id="tan-so" class="max-w-7xl mx-auto px-6 py-16">
+        <div class="flex flex-col gap-2 mb-10">
+          <span class="font-mono text-mono-sm text-on-primary-container" data-design-text-token="mono-sm">PHÂN LOẠI CỘNG HƯỞNG</span>
+          <h2 class="font-display text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            Ba Tần Số Cảm Xúc Chủ Đạo
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 items-stretch gap-6">
+          <!-- COMPONENT: card-interactive -->
+          <a href="#bo-suu-tap" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-4 p-6 rounded-xl bg-surface-container/50 backdrop-blur-xl border border-on-surface/10 hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-card-hover ease-card-hover">
+            <header class="flex items-start justify-between gap-4">
+              <div class="flex flex-col gap-1">
+                <h3 class="font-display text-title-lg text-on-surface" data-design-text-token="title-lg">Tần Số Hoài Niệm</h3>
+                <p class="font-body text-body-sm text-on-primary-container" data-design-text-token="body-sm">18 lọ ký ức đang lưu trữ</p>
+              </div>
+              <span class="w-10 h-10 rounded-full bg-primary-container/60 border border-primary/30 flex items-center justify-center text-on-primary-container">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">nights_stay</span>
+              </span>
+            </header>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Những buổi chiều muộn, hương giấy cũ và ký ức dịu dàng chưa từng phai nhạt theo năm tháng.
+            </p>
+          </a>
+
+          <!-- COMPONENT: card-interactive -->
+          <a href="#bo-suu-tap" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-4 p-6 rounded-xl bg-surface-container/50 backdrop-blur-xl border border-on-surface/10 hover:border-secondary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-card-hover ease-card-hover">
+            <header class="flex items-start justify-between gap-4">
+              <div class="flex flex-col gap-1">
+                <h3 class="font-display text-title-lg text-on-surface" data-design-text-token="title-lg">Tĩnh Lặng Đêm Sâu</h3>
+                <p class="font-body text-body-sm text-on-secondary-container" data-design-text-token="body-sm">12 lọ ký ức đang lưu trữ</p>
+              </div>
+              <span class="w-10 h-10 rounded-full bg-secondary-container/60 border border-secondary/30 flex items-center justify-center text-on-secondary-container">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">water_drop</span>
+              </span>
+            </header>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Cảm giác nhẹ bẫng khi thành phố ngủ yên và tâm trí trở nên trong suốt như mặt hồ không gợn sóng.
+            </p>
+          </a>
+
+          <!-- COMPONENT: card-interactive -->
+          <a href="#bo-suu-tap" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-4 p-6 rounded-xl bg-surface-container/50 backdrop-blur-xl border border-on-surface/10 hover:border-tertiary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary transition-colors duration-card-hover ease-card-hover">
+            <header class="flex items-start justify-between gap-4">
+              <div class="flex flex-col gap-1">
+                <h3 class="font-display text-title-lg text-on-surface" data-design-text-token="title-lg">Ánh Vàng Rực Rỡ</h3>
+                <p class="font-body text-body-sm text-on-tertiary-container" data-design-text-token="body-sm">9 lọ ký ức đang lưu trữ</p>
+              </div>
+              <span class="w-10 h-10 rounded-full bg-tertiary-container/60 border border-tertiary/30 flex items-center justify-center text-on-tertiary-container">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">wb_twilight</span>
+              </span>
+            </header>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Niềm hân hoan vỡ òa, cái ôm ngày hội ngộ và năng lượng ấm áp như tia nắng đầu tiên của bình minh.
+            </p>
+          </a>
+        </div>
+      </section>
+
+      <!-- Distillation & Exchange Process -->
+      <section id="quy-trinh" class="max-w-7xl mx-auto px-6 py-16">
+        <div class="flex flex-col gap-2 mb-10">
+          <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">NGHỆ THUẬT LƯU TRỮ</span>
+          <h2 class="font-display text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            Quy Trình Chưng Cất &amp; Trao Đổi
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 items-stretch gap-6">
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-4 p-6 rounded-xl bg-surface-container/50 backdrop-blur-xl border border-on-surface/10">
+            <header class="flex flex-col gap-1">
+              <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">BƯỚC 01 · TÁCH CHIẾT</span>
+              <h3 class="font-display text-headline-md text-on-surface" data-design-text-token="headline-md">Thu Nhận Cộng Hưởng</h3>
+            </header>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Chuyên gia Memory ghi nhận sóng ký ức nguyên bản qua buồng cộng hưởng pha lê, không làm phai mờ ký ức gốc của người ký gửi.
+            </p>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-4 p-6 rounded-xl bg-surface-container/50 backdrop-blur-xl border border-on-surface/10">
+            <header class="flex flex-col gap-1">
+              <span class="font-mono text-mono-sm text-on-primary-container" data-design-text-token="mono-sm">BƯỚC 02 · TINH LỌC</span>
+              <h3 class="font-display text-headline-md text-on-surface" data-design-text-token="headline-md">Lọc Tạp Âm Cảm Xúc</h3>
+            </header>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Loại bỏ nhiễu động và giữ lại trọn vẹn nhiệt độ, mùi hương, thanh âm cùng sắc thái cảm xúc tinh khiết nhất.
+            </p>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-4 p-6 rounded-xl bg-surface-container/50 backdrop-blur-xl border border-on-surface/10">
+            <header class="flex flex-col gap-1">
+              <span class="font-mono text-mono-sm text-tertiary" data-design-text-token="mono-sm">BƯỚC 03 · NIÊM PHONG</span>
+              <h3 class="font-display text-headline-md text-on-surface" data-design-text-token="headline-md">Đóng Lọ &amp; Giao Dịch</h3>
+            </header>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Tinh chất được niêm phong trong lọ thủy tinh obsidian khắc mã lưu trữ riêng, sẵn sàng trao tay hoặc ký gửi tại sàn giao dịch.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Deposit / Trade Memory CTA -->
+      <section id="ky-gui" class="max-w-7xl mx-auto px-6 py-16 lg:py-24">
+        <div class="relative overflow-hidden rounded-xl bg-surface-container/60 backdrop-blur-xl border border-on-surface/10 p-8 md:p-14">
+          <div aria-hidden="true" class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-neon-purple/20 blur-3xl"></div>
+          <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-soft-gold/15 blur-3xl"></div>
+
+          <div class="relative z-10 max-w-2xl flex flex-col gap-5">
+            <span class="font-mono text-mono-sm text-tertiary" data-design-text-token="mono-sm">DỊCH VỤ KÝ GỬI &amp; TRAO ĐỔI</span>
+            <h2 class="font-display text-display-md-mobile lg:text-display-md text-on-surface text-balance" data-design-text-token="display-md">
+              Bạn Có Một Ký Ức Muốn Gửi Lại Thời Gian?
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Đặt lịch hẹn tại phòng chưng cất Memory để niêm phong khoảnh khắc quý giá của riêng bạn, hoặc trao đổi lấy một tần số cảm xúc hiếm có từ kho lưu trữ.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <button id="deposit-modal-trigger" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary text-on-primary hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Đặt lịch ký gửi ký ức</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+              </button>
+              <span id="deposit-feedback" class="hidden font-body text-body-sm text-secondary" data-design-text-token="body-sm">
+                Yêu cầu hẹn lịch chưng cất đã được ghi nhận.
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-on-surface/10 bg-obsidian/90 backdrop-blur-xl">
+      <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-10">
+        <div class="md:col-span-2 flex flex-col gap-3">
+          <span class="font-display text-title-lg text-on-surface tracking-wider" data-design-text-token="title-lg">Memory</span>
+          <p class="font-body text-body-sm text-on-surface-variant max-w-sm text-pretty" data-design-text-token="body-sm">
+            Tiệm lưu giữ, chưng cất và trao đổi ký ức đầu tiên tại Sài Gòn. Mỗi lọ pha lê là một bản giao hưởng cảm xúc được bảo chứng vĩnh viễn.
+          </p>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Khám phá</span>
+          <a href="#bo-suu-tap" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="body-sm">Bộ sưu tập lọ ký ức</a>
+          <a href="#tan-so" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="body-sm">Tần số cảm xúc</a>
+          <a href="#quy-trinh" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="body-sm">Quy trình chưng cất</a>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Phòng Trưng Bày</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">14 Ngõ Trầm Tích, Quận 1, TP.HCM</span>
+          <span class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">18:00 – 02:00 HẰNG ĐÊM</span>
+        </div>
+      </div>
+      <div class="max-w-7xl mx-auto px-6 py-6 border-t border-on-surface/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span class="font-body text-body-sm text-outline" data-design-text-token="body-sm">© 2026 Memory — Tiệm Lưu Giữ Ký Ức &amp; Cảm Xúc.</span>
+        <span class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">NIÊM PHONG BẰNG PHA LÊ OBSIDIAN</span>
+      </div>
+    </footer>
+
+    <!-- Interactive Slide-over Cart Drawer -->
+    <aside id="cart-drawer" aria-label="Giỏ ký ức của bạn" class="hidden fixed inset-y-0 right-0 z-50 w-full max-w-md bg-surface-container-low/95 backdrop-blur-xl border-l border-on-surface/10 p-6 flex flex-col justify-between gap-6">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center justify-between border-b border-on-surface/10 pb-4">
+          <h2 class="font-display text-title-lg text-on-surface" data-design-text-token="title-lg">Giỏ Ký Ức</h2>
+          <button id="cart-close-btn" type="button" aria-label="Đóng giỏ ký ức" class="w-9 h-9 rounded-full bg-surface-container border border-on-surface/10 flex items-center justify-center text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <ul id="cart-items-list" class="flex flex-col gap-3">
+          <li class="flex items-center justify-between gap-4 p-4 rounded-lg bg-surface-container/60 border border-on-surface/10">
+            <div class="flex flex-col">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Cơn Mưa Đầu Mùa</span>
+              <span class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">AE-014 · 1 lọ</span>
+            </div>
+            <span class="font-body text-title-md text-tertiary tabular-nums" data-design-text-token="title-md">2.450.000₫</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col gap-4 border-t border-on-surface/10 pt-4">
+        <div class="flex items-center justify-between">
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Tổng giá trị niêm phong</span>
+          <span id="cart-total" class="font-display text-title-lg text-tertiary tabular-nums" data-design-text-token="title-lg">2.450.000₫</span>
+        </div>
+        <button id="checkout-btn" type="button" class="w-full py-3.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary/90 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Tiến hành thỉnh ký ức</span>
+        </button>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    (function () {
+      var cart = [{ name: "Cơn Mưa Đầu Mùa", price: 2450000 }];
+      var drawer = document.getElementById("cart-drawer");
+      var badge = document.getElementById("cart-count-badge").querySelector("span");
+      var listEl = document.getElementById("cart-items-list");
+      var totalEl = document.getElementById("cart-total");
+
+      function formatVnd(num) {
+        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "₫";
+      }
+
+      function renderCart() {
+        badge.textContent = String(cart.length);
+        listEl.innerHTML = "";
+        var total = 0;
+        cart.forEach(function (item) {
+          total += item.price;
+          var li = document.createElement("li");
+          li.className = "flex items-center justify-between gap-4 p-4 rounded-lg bg-surface-container/60 border border-on-surface/10";
+          li.innerHTML =
+            '<div class="flex flex-col"><span class="font-title text-title-md text-on-surface">' +
+            item.name +
+            '</span><span class="font-mono text-mono-sm text-outline">1 lọ niêm phong</span></div>' +
+            '<span class="font-body text-title-md text-tertiary tabular-nums">' +
+            formatVnd(item.price) +
+            "</span>";
+          listEl.appendChild(li);
+        });
+        totalEl.textContent = formatVnd(total);
+      }
+
+      document.getElementById("cart-toggle-btn").addEventListener("click", function () {
+        drawer.classList.remove("hidden");
+      });
+
+      document.getElementById("cart-close-btn").addEventListener("click", function () {
+        drawer.classList.add("hidden");
+      });
+
+      document.querySelectorAll(".add-to-cart-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var name = btn.getAttribute("data-add-item");
+          var price = parseInt(btn.getAttribute("data-add-price"), 10);
+          cart.push({ name: name, price: price });
+          renderCart();
+          drawer.classList.remove("hidden");
+        });
+      });
+
+      document.querySelectorAll(".filter-pill").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          var filter = pill.getAttribute("data-filter");
+          document.querySelectorAll(".filter-pill").forEach(function (p) {
+            p.className = "filter-pill px-4 py-2 rounded-full bg-surface-container/60 backdrop-blur-xl border border-on-surface/10 text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change";
+          });
+          pill.className = "filter-pill px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change";
+
+          document.querySelectorAll(".vial-card").forEach(function (card) {
+            if (filter === "all" || card.getAttribute("data-category") === filter) {
+              card.classList.remove("hidden");
+            } else {
+              card.classList.add("hidden");
+            }
+          });
+        });
+      });
+
+      document.getElementById("deposit-modal-trigger").addEventListener("click", function () {
+        document.getElementById("deposit-feedback").classList.remove("hidden");
+      });
+    })();
+  </script>
+
+
+</body></html>
