@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory — Tiệm Lưu Giữ Ký Ức, Cảm Xúc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container wide">
+            <div class="header__logo">
+                <img src="../assets/images/logo.png" alt="Logo MEMORY">
+            </div>
+
+            <nav class="header__nav hidden md:block">
+                <ul>
+                    <li><a href="#">Bộ sưu tập</a></li>
+                    <li><a href="#">Tần số cảm xúc</a></li>
+                    <li><a href="#">Chưng cất</a></li>
+                    <li><a href="#">Ký gửi ký ức</a></li>
+                </ul>
+            </nav>
+
+            <div class="header__actions">
+                <button type="button" id="mo-gio-hang" class="cart-btn" aria-label="Giỏ hàng">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                    <span id="so-luong-gio" class="cart-badge">0</span>
+                </button>
+                <a href="#" class="btn-dark">Ký gửi ngay</a>
+            </div>
+        </div>
+    </header>
+    <main class="container">
+
+        <section class="hero wide">
+            <div class="hero__left">
+                <span class="hero__badge">
+                    <span class="hero__dot"></span>
+                    BỘ SƯU TẬP MÙA ĐÔNG • LÔ AE-2026
+                </span>
+                <h1>Chưng Cất Những Khoảnh Khắc Vĩnh Cửu</h1>
+                <p>Tại Memory, từng rung động ký ức và cảm xúc nhân gian được tách chiết tỉ mỉ, tinh lọc tạp âm thời gian và niêm phong vĩnh viễn bên trong những lọ pha lê thủ công.</p>
+
+                <div class="flex flex-wrap gap-3">
+                    <a href="#" class="btn-purple">Khám phá bộ sưu tập →</a>
+                    <a href="#" class="btn-dark">Ký gửi ký ức của bạn</a>
+                </div>
+
+                <div class="hero__stats">
+                    <div>
+                        <strong class="text-white text-xl">4.280+</strong>
+                        <p class="text-xs text-gray-400">Lọ ký ức đã niêm phong</p>
+                    </div>
+                    <div>
+                        <strong class="text-xl" style="color: var(--secondary);">99.4%</strong>
+                        <p class="text-xs text-gray-400">Độ thuần khiết cảm xúc</p>
+                    </div>
+                    <div>
+                        <strong class="text-xl" style="color: var(--accent);">12 năm</strong>
+                        <p class="text-xs text-gray-400">Bảo chứng lưu giữ pha lê</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero__right">
+                <div class="hero__card">
+                    <div class="hero__card-media">
+                        <img src="../assets/images/anh-sang-dem-hoang-hon.png" alt="Ánh Hoàng Hôn Đêm Hạ">
+                        <div class="hero__card-info">
+                            <p class="text-xs font-bold" style="color: var(--secondary);">AE-001 • ĐỘC BẢN</p>
+                            <div class="flex justify-between items-center mt-1">
+                                <h2 class="text-white font-bold text-base" style="font-family: var(--font-title);">Ánh Hoàng Hôn Đêm Hạ</h2>
+                                <span class="catalog__price">3.450.000đ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="bo-suu-tap" class="catalog">
+            <div class="section-heading">
+                <div>
+                    <p class="section-heading__sub">KHO LƯU TRỮ TUYỂN CHỌN</p>
+                    <h2 class="section-heading__title">Những Lọ Ký Ức Nổi Bật</h2>
+                </div>
+                <div class="catalog__filters">
+                    <a href="#" class="active">Tất cả</a>
+                    <a href="#">Hoài niệm</a>
+                    <a href="#">Bình yên</a>
+                    <a href="#">Rực rỡ</a>
+                </div>
+            </div>
+
+            <div class="catalog__list">
+                <div class="catalog__item">
+                    <div class="catalog__media">
+                        <img src="../assets/images/con-mua-dau-mua.png" alt="Cơn Mưa Đầu Mùa">
+                        <span class="catalog__code" style="color: var(--secondary);">AE-014</span>
+                    </div>
+                    <div class="catalog__item-body">
+                        <h3>Cơn Mưa Đầu Mùa</h3>
+                        <p>Hơi ẩm mặt đường nhựa, tiếng mưa rào khẽ chạm mái hiên và ánh đèn vàng đêm đầu hạ.</p>
+                        <div class="catalog__item-footer">
+                            <span class="catalog__price">2.450.000đ</span>
+                            <button type="button" class="btn-dark nut-them-gio text-xs py-1.5 px-3" data-ten="Cơn Mưa Đầu Mùa" data-gia="2450000">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                                </svg>
+                                Chọn lọ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="catalog__item">
+                    <div class="catalog__media">
+                        <img src="../assets/images/hoang-hon-pho-co.png" alt="Hoàng Hôn Phố Cổ">
+                        <span class="catalog__code" style="color: var(--accent);">AE-027</span>
+                    </div>
+                    <div class="catalog__item-body">
+                        <h3>Hoàng Hôn Phố Cổ</h3>
+                        <p>Nắng hổ phách rót mật lên những mái ngói rêu phong trong buổi chiều cuối thu tĩnh lặng.</p>
+                        <div class="catalog__item-footer">
+                            <span class="catalog__price">3.100.000đ</span>
+                            <button type="button" class="btn-dark nut-them-gio text-xs py-1.5 px-3" data-ten="Hoàng Hôn Phố Cổ" data-gia="3100000">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                                </svg>
+                                Chọn lọ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="catalog__item">
+                    <div class="catalog__media">
+                        <img src="../assets/images/giac-mo-trong-suot.png" alt="Giấc Mơ Trong Suốt">
+                        <span class="catalog__code" style="color: #C4B5FD;">AE-039</span>
+                    </div>
+                    <div class="catalog__item-body">
+                        <h3>Giấc Mơ Trong Suốt</h3>
+                        <p>Làn sương tím oải hương bảng lảng giữa ranh giới thực và mơ lúc nửa đêm về sáng.</p>
+                        <div class="catalog__item-footer">
+                            <span class="catalog__price">2.790.000đ</span>
+                            <button type="button" class="btn-dark nut-them-gio text-xs py-1.5 px-3" data-ten="Giấc Mơ Trong Suốt" data-gia="2790000">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                                </svg>
+                                Chọn lọ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="catalog__item">
+                    <div class="catalog__media">
+                        <img src="../assets/images/bien-dem-phat-sang.png" alt="Biển Đêm Phát Quang">
+                        <span class="catalog__code" style="color: var(--secondary);">AE-052</span>
+                    </div>
+                    <div class="catalog__item-body">
+                        <h3>Biển Đêm Phát Quang</h3>
+                        <p>Nhịp sóng lân tinh xanh thẳm vỗ bờ cát vắng dưới bầu trời không một gợn mây.</p>
+                        <div class="catalog__item-footer">
+                            <span class="catalog__price">2.650.000đ</span>
+                            <button type="button" class="btn-dark nut-them-gio text-xs py-1.5 px-3" data-ten="Biển Đêm Phát Quang" data-gia="2650000">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                                </svg>
+                                Chọn lọ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="tan-so" class="info-section">
+            <div class="section-heading">
+                <div>
+                    <p class="section-heading__sub" style="color: var(--primary);">PHÂN LOẠI CỘNG HƯỞNG</p>
+                    <h2 class="section-heading__title">Ba Tần Số Cảm Xúc Chủ Đạo</h2>
+                </div>
+            </div>
+
+            <div class="freq-list">
+                <a href="#bo-suu-tap" class="freq-card">
+                    <div class="freq-card__left">
+                        <div class="freq-icon freq-icon--purple">✦</div>
+                        <div class="freq-card__text">
+                            <h3>Tần Số Hoài Niệm</h3>
+                            <p>18 lọ</p>
+                        </div>
+                    </div>
+                    <span class="freq-arrow">→</span>
+                </a>
+
+                <a href="#bo-suu-tap" class="freq-card">
+                    <div class="freq-card__left">
+                        <div class="freq-icon freq-icon--cyan">☾</div>
+                        <div class="freq-card__text">
+                            <h3>Tĩnh Lặng Đêm Sâu</h3>
+                            <p>12 lọ</p>
+                        </div>
+                    </div>
+                    <span class="freq-arrow">→</span>
+                </a>
+
+                <a href="#bo-suu-tap" class="freq-card">
+                    <div class="freq-card__left">
+                        <div class="freq-icon freq-icon--gold">☼</div>
+                        <div class="freq-card__text">
+                            <h3>Ánh Vàng Rực Rỡ</h3>
+                            <p>9 lọ</p>
+                        </div>
+                    </div>
+                    <span class="freq-arrow">→</span>
+                </a>
+            </div>
+        </section>
+        <section id="quy-trinh" class="info-section">
+            <div class="section-heading">
+                <div>
+                    <p class="section-heading__sub" style="color: var(--secondary);">NGHỆ THUẬT LƯU TRỮ</p>
+                    <h2 class="section-heading__title">Quy Trình Chưng Cất &amp; Trao Đổi</h2>
+                </div>
+            </div>
+
+            <div class="info-list">
+                <div class="info-list__item">
+                    <span class="text-xs font-bold" style="color: var(--primary);">BƯỚC 01 • TÁCH CHIẾT</span>
+                    <h3>Thu Nhận Cộng Hưởng</h3>
+                    <p>Người ký gửi bước vào buồng tĩnh âm để cộng hưởng pha lê ghi lại trọn vẹn nhịp cảm xúc, sắc độ ánh sáng và dư âm nguyên bản.</p>
+                </div>
+                <div class="info-list__item">
+                    <span class="text-xs font-bold" style="color: var(--secondary);">BƯỚC 02 • TINH LỌC</span>
+                    <h3>Lọc Tạp Âm Cảm Xúc</h3>
+                    <p>Các nghệ nhân chưng cất loại bỏ nhiễu động ngoại cảnh, giữ lại độ tinh khiết 99.4% để mỗi tầng ký ức hiện lên sắc nét nhất.</p>
+                </div>
+                <div class="info-list__item">
+                    <span class="text-xs font-bold" style="color: var(--accent);">BƯỚC 03 • NIÊM PHONG</span>
+                    <h3>Đóng Lọ &amp; Giao Dịch</h3>
+                    <p>Tinh chất ký ức được niêm phong trong lọ pha lê khắc mã lưu trữ AE độc bản, sẵn sàng để lưu giữ riêng tư hoặc trao đổi tại tiệm.</p>
+                </div>
+            </div>
+        </section>
+        <section id="ky-gui" class="cta-banner">
+            <p class="text-xs font-bold" style="color: var(--accent);">DỊCH VỤ KÝ GỬI &amp; TRAO ĐỔI</p>
+            <h2>Bạn Có Một Ký Ức Muốn<br>Gửi Lại Thời Gian?</h2>
+            <p>Đặt một buổi tách chiết riêng tư vào ban đêm tại phòng thí nghiệm Sài Gòn để niêm phong khoảnh khắc của riêng bạn hoặc quy đổi thành một lọ ký ức khác.</p>
+            <a href="#ky-gui" class="btn-purple">Đặt lịch ký gửi ký ức</a>
+        </section>
+
+    </main>
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col--brand">
+                <img src="../assets/images/logo.png" alt="Logo MEMORY">
+                <p>Tiệm bào chế và lưu giữ ký ức thủ công tại Sài Gòn — nơi những mảnh cảm xúc mong manh được cất giữ trong pha lê vĩnh cửu.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Khám phá</h4>
+                <ul>
+                    <li><a href="#bo-suu-tap">Bộ sưu tập pha lê</a></li>
+                    <li><a href="#tan-so">Tần số cảm xúc</a></li>
+                    <li><a href="#quy-trinh">Quy trình chưng cất</a></li>
+                    <li><a href="#ky-gui">Ký gửi ký ức</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Phòng trưng bày</h4>
+                <p>14 Ngõ Trầm Tích, Quận 1, TP.HCM · 18:00 – 02:00 HẰNG ĐÊM</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Lưu trữ &amp; Bảo chứng</h4>
+                <ARCHIVE class="footer-tag">ARCHIVE EST. 2014 · SÀI GÒN</p>
+                <p>© 2026 MEMORY — Tiệm Lưu Giữ Ký Ức, Cảm Xúc.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="hop-gio-hang" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+        <div class="w-full max-w-md rounded-2xl p-6" style="background-color: var(--bg-card); border: 1px solid var(--border-color);">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-white">Giỏ hàng của bạn</h3>
+                <button type="button" id="dong-gio-hang" class="text-gray-400 hover:text-white text-xl">&times;</button>
+            </div>
+
+            <ul id="danh-sach-gio" class="space-y-3 max-h-64 overflow-y-auto mb-4 text-sm"></ul>
+
+            <div class="flex justify-between items-center pt-3 border-t" style="border-color: var(--border-color);">
+                <span class="text-gray-400">Tổng tiền:</span>
+                <strong id="tong-tien-gio" style="color: var(--accent);">0đ</strong>
+            </div>
+
+            <button type="button" id="nut-thanh-toan" class="btn-purple w-full justify-center mt-4">Xác nhận đặt lọ</button>
+        </div>
+    </div>
+    <script>
+        const gioHang = [];
+
+        const soLuongEl = document.getElementById('so-luong-gio');
+        const hopGioEl = document.getElementById('hop-gio-hang');
+        const danhSachEl = document.getElementById('danh-sach-gio');
+        const tongTienEl = document.getElementById('tong-tien-gio');
+
+        function formatTien(so) {
+            return so.toLocaleString('vi-VN') + 'đ';
+        }
+
+        function capNhatGioHang() {
+            soLuongEl.textContent = gioHang.length;
+            danhSachEl.innerHTML = '';
+
+            if (gioHang.length === 0) {
+                danhSachEl.innerHTML = '<li class="text-gray-400 text-center py-4">Chưa có lọ ký ức nào trong giỏ.</li>';
+                tongTienEl.textContent = '0đ';
+                return;
+            }
+
+            let tong = 0;
+            gioHang.forEach((sp, index) => {
+                tong += sp.gia;
+                const li = document.createElement('li');
+                li.className = 'flex justify-between items-center py-2 border-b';
+                li.style.borderColor = 'var(--border-color)';
+                li.innerHTML = `
+                    <div>
+                        <p class="text-white font-semibold">${sp.ten}</p>
+                        <p class="text-xs" style="color: var(--accent);">${formatTien(sp.gia)}</p>
+                    </div>
+                    <button type="button" onclick="xoaSanPham(${index})" class="text-xs text-red-400 hover:text-red-300">Xóa</button>
+                `;
+                danhSachEl.appendChild(li);
+            });
+
+            tongTienEl.textContent = formatTien(tong);
+        }
+
+        function xoaSanPham(index) {
+            gioHang.splice(index, 1);
+            capNhatGioHang();
+        }
+
+        document.querySelectorAll('.nut-them-gio').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const ten = btn.dataset.ten;
+                const gia = Number(btn.dataset.gia);
+                gioHang.push({ ten, gia });
+                capNhatGioHang();
+
+                const oldHTML = btn.innerHTML;
+                btn.textContent = 'Đã thêm';
+                setTimeout(() => {
+                    btn.innerHTML = oldHTML;
+                }, 900);
+            });
+        });
+
+        document.getElementById('mo-gio-hang').addEventListener('click', () => {
+            capNhatGioHang();
+            hopGioEl.classList.remove('hidden');
+        });
+
+        document.getElementById('dong-gio-hang').addEventListener('click', () => {
+            hopGioEl.classList.add('hidden');
+        });
+
+        document.getElementById('nut-thanh-toan').addEventListener('click', () => {
+            if (gioHang.length === 0) {
+                alert('Giỏ hàng đang trống!');
+                return;
+            }
+            alert('Đã nhận đơn đặt ' + gioHang.length + ' lọ ký ức!');
+            gioHang.length = 0;
+            capNhatGioHang();
+            hopGioEl.classList.add('hidden');
+        });
+    </script>
+
+</body>
+</html>
